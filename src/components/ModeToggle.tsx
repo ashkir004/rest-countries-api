@@ -7,8 +7,8 @@ const themeOptions: Array<{
     label: string;
     Icon: typeof Sun;
 }> = [
-    { value: "light", label: "Light Mode", Icon: Moon },
-    { value: "dark", label: "Dark Mode", Icon: Sun },
+    { value: "light", label: "Light Mode", Icon: Sun },
+    { value: "dark", label: "Dark Mode", Icon: Moon },
     { value: "system", label: "System Mode", Icon: Monitor },
 ];
 
