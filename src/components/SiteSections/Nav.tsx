@@ -1,5 +1,5 @@
 
-import ModeToggle from "../ModeToggle";
+import ModeToggle from "../UI/ModeToggle";
 
 function Nav() {
     return (
