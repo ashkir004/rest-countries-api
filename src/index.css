@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@import '@fontsource-variable/nunito-sans/full.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root,
+.light {
+  --app-background: var(--color-grey-50);
+  --app-foreground: var(--color-grey-950);
+  --app-surface: var(--color-white);
+  --app-surface-muted: var(--color-grey-250);
+  --app-content-muted: var(--color-grey-400);
+  --app-border: var(--color-grey-250);
+}
+
+.dark {
+  --app-background: var(--color-blue-950);
+  --app-foreground: var(--color-grey-50);
+  --app-surface: var(--color-blue-900);
+  --app-surface-muted: var(--color-grey-400);
+  --app-content-muted: var(--color-grey-300);
+  --app-border: transparent;
+}
+
+@theme {
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-grey-950: #111517;
+  --color-grey-400: #808080;
+  --color-grey-350: #979797;
+  --color-grey-300: #b2b2b2;
+  --color-grey-250: #c4c4c4;
+  --color-grey-50: #fcfcfc;
+  --color-blue-950: #202c36;
+  --color-blue-900: #2b3844;
+
+  --font-sans: 'Nunito Sans', sans-serif;
+
+  --text-preset-1: calc(32 / 16 * 1rem);
+  --text-preset-1--line-height: 1.375;
+  --text-preset-1--letter-spacing: 0px;
+  --text-preset-2: calc(24 / 16 * 1rem);
+  --text-preset-2--line-height: 1.375;
+  --text-preset-2--letter-spacing: 0px;
+  --text-preset-3: calc(18 / 16 * 1rem);
+  --text-preset-3--line-height: 1.45;
+  --text-preset-3--letter-spacing: 0px;
+  --text-preset-4: calc(16 / 16 * 1rem);
+  --text-preset-4--line-height: 2;
+  --text-preset-4--letter-spacing: 0px;
+  --text-preset-5: calc(14 / 16 * 1rem);
+  --text-preset-5--line-height: 1.45;
+  --text-preset-5--letter-spacing: 0px;
+  --text-preset-6: calc(12 / 16 * 1rem);
+  --text-preset-6--line-height: 1.35;
+  --text-preset-6--letter-spacing: 0px;
+}
+
+@theme inline {
+  --color-background: var(--app-background);
+  --color-foreground: var(--app-foreground);
+  --color-surface: var(--app-surface);
+  --color-surface-muted: var(--app-surface-muted);
+  --color-content-muted: var(--app-content-muted);
+  --color-border: var(--app-border);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--app-background);
+  color: var(--app-foreground);
+}
