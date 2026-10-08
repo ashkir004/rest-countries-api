@@ -3,6 +3,9 @@ import { fetchData } from './data/fetchData.tsx';
 import Nav from './components/SiteSections/Nav.tsx';
 import Index from './components/SiteSections/Index.tsx';
 import type { CountryDetailed } from './types';
+import { Route, Routes } from 'react-router/internal/react-server-client';
+import DetailedCountry from './components/SiteSections/DetailedCountry.tsx';
+import ErrorAlert from './components/UI/ErrorAlert.tsx';
 
 function App() {
     const [data, setData] = useState<CountryDetailed[]>([]);
@@ -22,13 +25,20 @@ function App() {
     return (
         <main className="flex flex-col">
             <Nav />
-            {error ? (
-                <p role="alert" className="p-10 text-center">
-                    {error}
-                </p>
-            ) : (
-                <Index data={data} />
-            )}
+
+            <Routes>
+                <Route 
+                    path="/"
+                    element={
+                        error ? <ErrorAlert message={error} /> : <Index data={data} />
+                    }/>
+
+                <Route 
+                    path="/country/:countryName" 
+                    element={<DetailedCountry data={data} />} />
+                    
+            </Routes>
+            
         </main>
     );
 }
