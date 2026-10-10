@@ -23,7 +23,11 @@ function IndexCountryCard({ country, className }: IndexCountryCardProps) {
     return (
         <div className={cn('', baseClasses, className)}>
             <div className={cn('', flagClasses)}>
-                <img src={country.flag} alt={`${country.name} flag`} className="w-full h-full object-fill" />
+                <img 
+                    src={country.flag} 
+                    alt={`${country.name} flag`} 
+                    loading="lazy"
+                    className="w-full h-full object-fill" />
             </div>
             <div className={cn('', bodyClasses)}>
                 <h2 className="text-preset-3 font-extrabold">{country.name}</h2>

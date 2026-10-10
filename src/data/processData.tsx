@@ -1,9 +1,8 @@
 
 import type { Country, CountryDetailed } from '../types';
 
-export function getFirstEightCountries(data: CountryDetailed[]): Country[] {
-    const firstEightCountries = data.slice(0, 8);
-    return firstEightCountries.map((country) => ({
+export function getCountries(data: CountryDetailed[]): Country[] {
+    return data.map((country) => ({
         name: country.name,
         capital: country.capital,
         region: country.region,

@@ -1,4 +1,4 @@
-import { getFirstEightCountries } from "../../data/processData";
+import { getCountries } from "../../data/processData";
 import IndexCountryCard from "../UI/IndexCountryCard";
 import type { CountryDetailed } from "../../types";
 import { Link } from 'react-router';
@@ -8,7 +8,7 @@ interface IndexProps {
 }
     
 function Index({ data }: IndexProps) {
-    const countries = getFirstEightCountries(data);
+    const countries = getCountries(data);
 
     return (
         <div className="flex flex-col items-center p-10 md:p-18">
@@ -16,7 +16,7 @@ function Index({ data }: IndexProps) {
             justify-items-center">
                 {countries.map((country) => (
                     <Link key={country.name} to={`/country/${country.name}`}>
-                        <IndexCountryCard key={country.name} country={country} />
+                        <IndexCountryCard country={country} />
                     </Link>
                 ))}
             </div>
