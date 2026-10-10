@@ -13,7 +13,7 @@ function Index({ data }: IndexProps) {
     return (
         <div className="flex flex-col items-center p-10 md:p-18">
             <div className="rounded-md grid max-w-max grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-18
-            justify-items-center">
+            justify-items-stretch">
                 {countries.map((country) => (
                     <Link key={country.name} to={`/country/${country.name}`}>
                         <IndexCountryCard country={country} />

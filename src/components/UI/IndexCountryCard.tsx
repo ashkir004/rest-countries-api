@@ -8,13 +8,15 @@ interface IndexCountryCardProps {
 
 function IndexCountryCard({ country, className }: IndexCountryCardProps) {
 
-    const baseClasses = `bg-surface flex flex-col max-w-max shadow-md rounded-md
+    const baseClasses = `bg-surface flex h-full w-full flex-col
+    overflow-hidden rounded-md shadow-md
     `;
 
-    const flagClasses = `w-full h-full overflow-hidden rounded-t-md
+    const flagClasses = `flex max-h-48 w-full shrink-0 items-start justify-center
+    overflow-hidden rounded-t-md border-b border-surface-muted/20
     `;
 
-    const bodyClasses = `flex flex-col gap-4 p-4 rounded-b-md
+    const bodyClasses = `flex min-h-max flex-1 flex-col gap-4 rounded-b-md p-4 justify-end
     `;
 
     const countryDetailsClasses = `flex flex-col gap-1 text-preset-6 font-light
@@ -23,11 +25,11 @@ function IndexCountryCard({ country, className }: IndexCountryCardProps) {
     return (
         <div className={cn('', baseClasses, className)}>
             <div className={cn('', flagClasses)}>
-                <img 
-                    src={country.flag} 
-                    alt={`${country.name} flag`} 
+                <img
+                    src={country.flag}
+                    alt={`${country.name} flag`}
                     loading="lazy"
-                    className="w-full h-full object-fill" />
+                    className="max-h-full max-w-full object-contain" />
             </div>
             <div className={cn('', bodyClasses)}>
                 <h2 className="text-preset-3 font-extrabold">{country.name}</h2>
