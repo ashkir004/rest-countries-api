@@ -2,7 +2,7 @@ import { useParams, useRouteLoaderData } from 'react-router';
 import type { CountryDetailed } from '../../types';
 import { getDetailedCountryData, getBorderCountryNames } from '../../data/processData';
 import { ArrowLeft } from 'react-feather';
-import { Link, useNavigate } from 'react-router';
+import { Link, useNavigate, useLocation } from 'react-router';
 
 function DetailedCountry() {
   const data = useRouteLoaderData('root') as CountryDetailed[];
@@ -10,6 +10,15 @@ function DetailedCountry() {
   const country = countryName ? getDetailedCountryData(data, countryName) : undefined;
   const borderCountryNames = country?.borders ? getBorderCountryNames(data, country.borders) : [];
   const navigate = useNavigate();
+  const location = useLocation();
+
+  function handleBackClick() {
+    if (location.key !== 'default') {
+      navigate(-1);
+    } else {
+      navigate('/', { viewTransition: true });
+    }
+  }
 
   if (!country) {
     return (
@@ -27,7 +36,7 @@ function DetailedCountry() {
             type="button" 
             className="flex items-center gap-2 bg-surface shadow-md rounded-sm px-6 py-2 text-preset-5 font-light
                         justify-self-start self-start lg:col-span-2 hover:bg-surface-muted/20"
-            onClick={() => navigate('/', { viewTransition: true })}>
+            onClick={handleBackClick}>
             <ArrowLeft/>
             <span>Back</span>
         </button>
