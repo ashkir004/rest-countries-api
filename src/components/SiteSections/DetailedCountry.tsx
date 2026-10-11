@@ -1,14 +1,11 @@
-import { useParams } from 'react-router';
+import { useParams, useRouteLoaderData } from 'react-router';
 import type { CountryDetailed } from '../../types';
 import { getDetailedCountryData, getBorderCountryNames } from '../../data/processData';
 import { ArrowLeft } from 'react-feather';
 import { Link, useNavigate } from 'react-router';
 
-type DetailedCountryProps = {
-  data: CountryDetailed[]; 
-};
-
-function DetailedCountry({ data }: DetailedCountryProps) {
+function DetailedCountry() {
+  const data = useRouteLoaderData('root') as CountryDetailed[];
   const { countryName } = useParams();
   const country = countryName ? getDetailedCountryData(data, countryName) : undefined;
   const borderCountryNames = country?.borders ? getBorderCountryNames(data, country.borders) : [];
@@ -30,38 +27,49 @@ function DetailedCountry({ data }: DetailedCountryProps) {
             type="button" 
             className="flex items-center gap-2 bg-surface shadow-md rounded-sm px-6 py-2 text-preset-5 font-light
                         justify-self-start self-start lg:col-span-2 hover:bg-surface-muted/20"
-            onClick={() => navigate(-1)}>
+            onClick={() => navigate('/', { viewTransition: true })}>
             <ArrowLeft/>
             <span>Back</span>
         </button>
 
-        <div className="w-full max-w-max lg:max-h-min">
+        <div className="flex h-64 w-full items-center justify-center overflow-hidden rounded-sm lg:h-96">
             <img 
-                className="w-full h-auto rounded-sm"
-                src={country.flags.svg} alt={`Flag of ${countryName}`} />
+                className="h-full w-full object-contain"
+                style={{
+                  viewTransitionName: 'country-flag',
+                }}
+                src={country.flags.svg} alt={`Flag of ${country.name}`} />
         </div>
 
-        <div className="flex flex-col gap-6 lg:self-center">
-            <h1 className='text-preset-2 font-extrabold'>{countryName}</h1>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="text-preset-5 font-normal">
+        <div
+          key={country.alpha3Code}
+          className="country-details flex flex-col gap-6 lg:self-center"
+        >
+            <h1 className="country-details__title text-preset-2 font-extrabold">{countryName}</h1>
+            <div className="country-details__content grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="country-details__section text-preset-5 font-normal">
                     <p>Native Name: <span className="font-light">{country.nativeName}</span></p>
                     <p>Population: <span className="font-light">{country.population.toLocaleString()}</span></p>
                     <p>Region: <span className="font-light">{country.region}</span></p>
                     <p>Subregion: <span className="font-light">{country.subregion}</span></p>
                     <p>Capital: <span className="font-light">{country.capital}</span></p>
                 </div>
-                <div className="text-preset-5 font-normal md:ml-auto">
+                <div className="country-details__section text-preset-5 font-normal md:ml-auto">
                     <p>Top Level Domain: <span className="font-light">{country.topLevelDomain.join(', ')}</span></p>
-                    <p>Currencies: <span className="font-light">{country.currencies.map(c => c.name).join(', ') ?? 'None'}</span></p>
-                    <p>Languages: <span className="font-light">{country.languages.map(l => l.name).join(', ')}</span></p>
+                    <p>Currencies: <span className="font-light">{country.currencies?.map(c => c.name).join(', ') ?? 'None'}</span></p>
+                    <p>Languages: <span className="font-light">{country.languages?.map(l => l.name).join(', ')}</span></p>
                 </div>
-                <div className="flex flex-col gap-4 col-span-2">
+                <div className="country-details__section flex flex-col gap-4 col-span-2">
                     <h1 className="text-preset-4 font-normal">Border Countries:</h1>
                     {country.borders && country.borders.length > 0 ? (
                         <ul className="flex flex-wrap gap-2">
                             {borderCountryNames.map((border) => (
-                                <Link to={`/country/${border}`} key={border}>
+                                <Link
+                                  to={`/country/${border}`}
+                                  key={border}
+                                  viewTransition
+                                  className="border-country-link"
+                                >
                                     <li className="bg-surface shadow-md rounded-sm px-4 py-2 text-preset-6 font-light hover:bg-surface-muted/20"
                                         key={border}>{border}</li>
                                 </Link>

@@ -40,7 +40,7 @@ const getStoredTheme = (
 }
 
 
-export function ThemeProvider({
+export default function ThemeProvider({
   children,
   defaultTheme = "system",
   storageKey = "rest-countries-api-theme",
