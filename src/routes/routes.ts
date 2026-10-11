@@ -20,7 +20,7 @@ export const router = createBrowserRouter([
       {
         path: 'country/:countryName',
         Component: DetailedCountry,
-      }
-    ]
-  }
+      },
+    ],
+  },
 ]);
