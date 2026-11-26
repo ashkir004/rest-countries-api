@@ -19,7 +19,7 @@ export default function SearchCountries({
   return (
     <div
       className={cn(
-        `bg-surface text-foreground focus-within:ring-surface-muted focus-within:ring-offset-surface w-full max-w-md rounded-lg border-none shadow-md focus-within:ring-2 focus-within:ring-offset-2`,
+        `bg-surface text-foreground focus-within:ring-surface-muted focus-within:ring-offset-surface w-full rounded-lg border-none shadow-md focus-within:ring-2 focus-within:ring-offset-2`,
         className,
       )}
     >
@@ -30,7 +30,7 @@ export default function SearchCountries({
           placeholder="Search for a country..."
           value={searchTerm}
           onChange={handleSearchChange}
-          className="bg-surface text-surface-muted placeholder:text-surface-muted col-start-2 row-start-1 w-full rounded-lg border-none px-4 py-6 focus:outline-none"
+          className="bg-surface text-surface-muted placeholder:text-surface-muted col-start-2 row-start-1 w-full rounded-lg border-none px-4 py-4 focus:outline-none md:py-6"
         />
       </div>
     </div>

@@ -11,6 +11,11 @@ export function getCountries(data: CountryDetailed[]): Country[] {
   }));
 }
 
+export function getRegions(data: CountryDetailed[]): string[] {
+  const regions = data.map((country) => country.region);
+  return Array.from(new Set(regions)).filter((region) => region !== '');
+}
+
 export function getDetailedCountryData(
   data: CountryDetailed[],
   countryName: string,
