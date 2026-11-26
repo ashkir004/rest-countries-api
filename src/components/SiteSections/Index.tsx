@@ -44,7 +44,12 @@ function Index() {
 
       <div className="grid max-w-max grid-cols-1 justify-items-stretch gap-10 rounded-md md:grid-cols-2 md:gap-18 lg:grid-cols-4">
         {finalFilteredCountries.map((country) => (
-          <NavLink key={country.name} to={`/country/${country.name}`} viewTransition>
+          <NavLink
+            key={country.name}
+            to={`/country/${country.name}`}
+            viewTransition
+            className="focus-visible:ring-surface-muted rounded-md outline-none focus-visible:ring-2"
+          >
             <IndexCountryCard country={country} />
           </NavLink>
         ))}

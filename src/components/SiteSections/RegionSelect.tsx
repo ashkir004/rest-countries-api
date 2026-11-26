@@ -15,7 +15,7 @@ export default function RegionSelect({
   return (
     <div
       className={cn(
-        'bg-surface text-foreground focus-within:ring-surface-muted focus-within:ring-offset-surface relative w-full max-w-md border-none shadow-md',
+        'bg-surface text-foreground focus-within:ring-surface-muted focus-within:ring-offset-surface relative w-full max-w-md rounded-lg border-none shadow-md focus-within:ring-2 focus-within:ring-offset-2',
         className,
       )}
     >
@@ -23,7 +23,7 @@ export default function RegionSelect({
         aria-label="Filter by region"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="bg-surface text-foreground w-full appearance-none rounded-md border-none px-4 py-4 pr-10 focus:ring focus:ring-blue-200 focus:outline-none md:py-6"
+        className="bg-surface text-foreground w-full appearance-none rounded-md border-none px-4 py-4 pr-10 focus:ring-0 focus:outline-none md:py-6"
       >
         <option value="">Filter by Region</option>
         {options.map((option) => (

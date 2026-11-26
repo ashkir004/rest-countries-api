@@ -30,7 +30,7 @@ export default function SearchCountries({
           placeholder="Search for a country..."
           value={searchTerm}
           onChange={handleSearchChange}
-          className="bg-surface text-surface-muted placeholder:text-surface-muted col-start-2 row-start-1 w-full rounded-lg border-none px-4 py-4 focus:outline-none md:py-6"
+          className="bg-surface text-surface-muted placeholder:text-surface-muted col-start-2 row-start-1 w-full rounded-lg border-none px-4 py-4 focus:outline-none focus-visible:ring-0 md:py-6"
         />
       </div>
     </div>
