@@ -4,9 +4,10 @@ import { cn } from '../../utils';
 interface IndexCountryCardProps {
   country: Country;
   className?: string;
+  isFirst?: boolean;
 }
 
-function IndexCountryCard({ country, className }: IndexCountryCardProps) {
+function IndexCountryCard({ country, className, isFirst }: IndexCountryCardProps) {
   const baseClasses = `bg-surface flex h-full w-full flex-col
     overflow-hidden rounded-md shadow-md
     `;
@@ -27,7 +28,8 @@ function IndexCountryCard({ country, className }: IndexCountryCardProps) {
         <img
           src={country.flag}
           alt={`${country.name} flag thumbnail`}
-          loading="lazy"
+          loading={isFirst ? 'eager' : 'lazy'}
+          fetchPriority={isFirst ? 'high' : 'low'}
           className="h-full w-full object-cover"
           style={{
             viewTransitionName: 'country-flag',
